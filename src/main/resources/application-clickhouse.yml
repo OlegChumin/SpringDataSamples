@@ -1,0 +1,9 @@
+spring:
+  docker:
+    compose:
+      enabled: true
+
+demo:
+  tx:
+    clickhouse:
+      enabled: true

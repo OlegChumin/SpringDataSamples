@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: transaction-study
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tx_demo
+    username: tx
+    password: tx
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  docker:
+    compose:
+      enabled: false
+
+logging:
+  level:
+    org.springframework.transaction: TRACE
+    org.springframework.orm.jpa: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+    demo.tx: DEBUG
+
+demo:
+  tx:
+    clickhouse:
+      enabled: false
+      jdbc-url: jdbc:clickhouse://localhost:8123/default
+      username: default
+      password:
+    fraud-check-delay: 1500ms
